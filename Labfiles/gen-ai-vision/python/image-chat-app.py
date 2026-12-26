@@ -48,14 +48,20 @@ def main():
 
 
                 # Get a response to image input
-                image_url = "https://microsoftlearning.github.io/mslearn-ai-vision/Labfiles/gen-ai-vision/orange.jpeg"
+                image_path = Path("mystery-fruit.jpeg")
+                image_format = "jpeg"
+                with open(image_path, "rb") as image_file:
+                    image_data = base64.b64encode(image_file.read()).decode("utf-8")
+
+                data_url = f"data:image/{image_format};base64,{image_data}"
+
                 response = client.responses.create(
                     model=model_deployment,
                     input=[
                         {"role": "developer", "content": system_message},
                         { "role": "user", "content": [  
                             { "type": "input_text", "text": prompt},
-                            { "type": "input_image", "image_url": image_url}
+                            { "type": "input_image", "image_url": data_url}
                         ]} 
                     ]
                 )
